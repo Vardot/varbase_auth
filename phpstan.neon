@@ -4,7 +4,7 @@ parameters:
   level: 1
   reportUnmatchedIgnoredErrors: false
   paths:
-    - varbase_auth.module
+    - src
   excludePaths:
     - */vendor/*
     - */node_modules/*
@@ -15,5 +15,3 @@ parameters:
     - "#^Missing cache backend declaration for performance.#"
     - "#cache tag might be unclear and does not contain the cache key in it.#"
     - "#^Class .* extends @internal class#"
-    # Module's own @internal helpers in includes/ called from its hooks.
-    - "#Call to internal function varbase_auth__.*#"
