@@ -6,39 +6,38 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Tests\UnitTestCase;
 use Drupal\varbase_auth\Hook\VarbaseAuthHooks;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Unit tests for the Varbase Auth object-oriented hooks.
  *
  * Functional and browser coverage lives in the varbase-e2e suite
  * (tests/features/drupal). These PHP tests only exercise unit-testable logic.
- *
- * @coversDefaultClass \Drupal\varbase_auth\Hook\VarbaseAuthHooks
- * @group varbase_auth
  */
+#[CoversClass(VarbaseAuthHooks::class)]
+#[Group('varbase_auth')]
 class VarbaseAuthHooksTest extends UnitTestCase {
 
   /**
-   * Builds the hook service with mocked dependencies.
+   * Builds the hook service with stubbed dependencies.
    *
    * @param string $route_name
-   *   The route name the mocked route match returns.
+   *   The route name the stubbed route match returns.
    *
    * @return \Drupal\varbase_auth\Hook\VarbaseAuthHooks
    *   The hook service under test.
    */
   protected function buildHooks(string $route_name): VarbaseAuthHooks {
-    $route_match = $this->createMock(RouteMatchInterface::class);
+    $route_match = $this->createStub(RouteMatchInterface::class);
     $route_match->method('getRouteName')->willReturn($route_name);
-    $module_handler = $this->createMock(ModuleHandlerInterface::class);
+    $module_handler = $this->createStub(ModuleHandlerInterface::class);
     $module_handler->method('getModuleList')->willReturn([]);
     return new VarbaseAuthHooks($route_match, $module_handler);
   }
 
   /**
    * The first call seeds the template key with the given data.
-   *
-   * @covers ::addTemplateVariable
    */
   public function testAddTemplateVariableSeedsTheTemplateKey(): void {
     $hooks = $this->buildHooks('user.login');
@@ -49,8 +48,6 @@ class VarbaseAuthHooksTest extends UnitTestCase {
 
   /**
    * Nothing is added on routes other than user.login / user.register.
-   *
-   * @covers ::preprocessPage
    */
   public function testPreprocessPageIgnoresOtherRoutes(): void {
     $hooks = $this->buildHooks('entity.node.canonical');
@@ -61,8 +58,6 @@ class VarbaseAuthHooksTest extends UnitTestCase {
 
   /**
    * The login route adds the social-auth flag (FALSE with no modules).
-   *
-   * @covers ::preprocessPage
    */
   public function testPreprocessPageAddsFlagOnLoginRoute(): void {
     $hooks = $this->buildHooks('user.login');
