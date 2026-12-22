@@ -5,9 +5,9 @@ dependencies:
     - social_auth
     - system
   theme:
-    - olivero
-id: olivero_social_auth_login
-theme: olivero
+    - default_admin
+id: default_admin_social_auth_login
+theme: default_admin
 region: content
 weight: -10
 provider: null

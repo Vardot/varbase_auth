@@ -1,6 +1,8 @@
 # Varbase Social Single Sign-On
 ---
 
+> **10.2.x is the Drupal 12 line** (`10.2.x-dev`, no release yet). It supports Drupal 12 only. Drupal 11 sites update to 10.1.x first, upgrade to Drupal 12, then move to 10.2.x.
+
 This is a [Varbase](https://www.drupal.org/project/varbase) Feature.
 
 Adds single sign-on using existing information from a social networking service. Such as Facebook, Twitter, LinkedIn, or Google.

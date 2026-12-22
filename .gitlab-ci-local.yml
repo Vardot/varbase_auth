@@ -1,5 +1,5 @@
 # Local reproduction pipeline for gitlab-ci-local (firecow/gitlab-ci-local).
-# Self-contained: builds a Drupal 11 site (PHP 8.5, MariaDB) with varbase_auth
+# Self-contained: builds a Drupal 12 site (PHP 8.5, MariaDB) with varbase_auth
 # via a Composer path repository, applies the varbase_auth_test recipe (which
 # installs the social providers + places the Social Auth login block + opens
 # registration), serves it with `drush runserver` and runs the varbase-e2e suite.
@@ -52,7 +52,7 @@ varbase-e2e-test:
     - composer config --no-plugins allow-plugins.drupal/core-project-message true
     - composer config repositories.drupal composer https://packages.drupal.org/8
     - composer config repositories.varbase_auth path "$CI_PROJECT_DIR"
-    - composer require "drupal/varbase_auth:*" drupal/social_auth_google:~4 drupal/social_auth_facebook:~4 drupal/social_auth_linkedin:~4 drush/drush --no-interaction
+    - composer require "drupal/varbase_auth:*" drupal/social_auth_google:~4 drupal/social_auth_facebook:~4 drupal/social_auth_linkedin:~4 drush/drush:^15 --no-interaction
     - vendor/bin/drush site:install standard --db-url="$DB_URL" --account-name=webmaster --account-pass=dD.123123ddd --site-name="Varbase Auth Test" -y
     - vendor/bin/drush recipe "$CI_PROJECT_DIR/tests/varbase_auth_test" -y
     - vendor/bin/drush cr
