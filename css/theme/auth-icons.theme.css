@@ -63,7 +63,7 @@
   font-weight: 600;
   font-size: .9rem;
   line-height: 1rem;
-  color: var(--color-gray-400);
+  color: var(--gin-color-text-light, var(--color-gray-800));
 }
 
 .page-title {
