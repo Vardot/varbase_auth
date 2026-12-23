@@ -9,29 +9,29 @@
 .social-auth .social-network {
   width: 45%;
   cursor: pointer;
-  margin: var(--gin-spacing-xxs);
-  padding: var(--gin-spacing-xs);
+  margin: var(--admin-space-2xs);
+  padding: var(--admin-space-xs);
   border-width: 0;
   transition: box-shadow .2s ease 0s, color;
 }
 
 .social-auth .social-network:hover,.social-auth .social-network:active,.social-auth .social-network:focus {
-  box-shadow: 0 1px var(--gin-spacing-xxs) var(--gin-shadow-button) !important;
+  box-shadow: 0 1px var(--admin-space-2xs) var(--admin-shadow-color-button) !important;
 }
 
 .social-auth .auth-link {
   font-family: Roboto, sans-serif;
-  font-size: var(--gin-font-size-l);
-  font-weight: var(--gin-font-weight-heavy);
-  line-height: var(--gin-font-size-xs);
+  font-size: var(--admin-font-size-l);
+  font-weight: var(--admin-font-weight-heavy);
+  line-height: var(--admin-font-size-xs);
   display: flex;
   text-decoration: none;
 }
 
 .social-auth .auth-icon {
-  width: var(--gin-spacing-l) !important;
-  height: var(--gin-spacing-l) !important;
-  margin-right: var(--gin-spacing-s);
+  width: var(--admin-space-l) !important;
+  height: var(--admin-space-l) !important;
+  margin-right: var(--admin-space-s);
   margin-left: 0;
 }
 
@@ -41,14 +41,14 @@
 
 [dir=rtl] .social-auth .auth-icon {
   margin-right: 0;
-  margin-left: var(--gin-spacing-s);
+  margin-left: var(--admin-space-s);
 }
 
 .separator {
-  margin: var(--gin-spacing-xxl) 0;
+  margin: var(--admin-space-2xl) 0;
   display: flex;
   align-items: center;
-  width: calc(4*var(--gin-spacing-xxxl) + 3*var(--gin-spacing-xxxl));
+  width: calc(4*var(--admin-space-3xl) + 3*var(--admin-space-3xl));
 }
 
 .separator .separator-start,.separator .separator-end {
@@ -58,12 +58,12 @@
 }
 
 .separator .separator-text {
-  margin: 0px var(--gin-spacing-m);
+  margin: 0px var(--admin-space-m);
   font-style: normal;
   font-weight: 600;
   font-size: .9rem;
   line-height: 1rem;
-  color: var(--gin-color-text-light, var(--color-gray-800));
+  color: var(--admin-color-text-soft, var(--color-gray-800));
 }
 
 .page-title {
@@ -72,10 +72,10 @@
 }
 
 .social-auth-login-hint {
-  margin: var(--gin-spacing-l) 0;
+  margin: var(--admin-space-l) 0;
 }
 
 .account-auth-login-hint {
-  margin: var(--gin-spacing-xxs) 0;
+  margin: var(--admin-space-2xs) 0;
 }
 

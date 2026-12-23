@@ -79,7 +79,7 @@ class VarbaseAuthHooks {
   public function libraryInfoAlter(array &$libraries, string $extension): void {
     if ($extension === 'social_auth'
       && isset($libraries['auth-icons'])
-      && $this->themeManager->getActiveTheme()->getName() === 'gin') {
+      && $this->themeManager->getActiveTheme()->getName() === 'default_admin') {
       unset($libraries['auth-icons']['css']);
       $libraries['auth-icons']['dependencies'][] = 'varbase_auth/auth-icons';
     }
